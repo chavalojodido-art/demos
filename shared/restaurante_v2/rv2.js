@@ -46,6 +46,13 @@ function orderText(){
   L.push('',T.sentfrom);return L.join('\n');
 }
 function sendTo(canal,text){
+  if(canal=='tel'){
+    const num=(D.telefono||'').replace(/\D/g,'');
+    try{navigator.clipboard.writeText(text).catch(()=>{})}catch(e){}
+    toast(T.copied||'Order copied');
+    setTimeout(()=>{location.href='tel:+'+num},900);
+    return;
+  }
   const num=(canal=='whatsapp'?D.whatsapp:D.sms||D.telefono||'').replace(/[^\d+]/g,'');
   if(canal=='whatsapp'){location.href='https://wa.me/'+num.replace('+','')+'?text='+encodeURIComponent(text)}
   else{const sep=/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?';location.href='sms:'+num+sep+'body='+encodeURIComponent(text)}
