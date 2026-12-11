@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es-NI">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#123C6D">
+  <title>Dental Home Nicaragua · Demo privada</title>
+  <link rel="icon" href="assets/img/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <aside class="demo-banner" id="demo-banner" aria-label="Aviso de demostración">
+    <p><strong>DEMO PRIVADA</strong> <span>Muestra para Dental Home Nicaragua. No es el sitio oficial. La versión real se hace a la medida, con su marca, equipo y servicios.</span></p>
+    <button type="button" id="dismiss-demo" aria-label="Cerrar aviso de demostración">×</button>
+  </aside>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="Dental Home Nicaragua, inicio"><img src="assets/img/logo.png" width="537" height="267" alt="Dental Home Nicaragua" loading="lazy"></a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+      <nav id="nav" aria-label="Navegación principal">
+        <a href="#agenda">Agenda</a><a href="#servicios">Servicios</a><a href="#asistente">Atención 24/7</a><a href="#clinica">Clínica</a><a href="#contacto">Contacto</a>
+        <a class="button nav-cta" href="https://wa.me/50558269885" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Clínica dental en Managua</p>
+          <h1 id="hero-title">Tu sonrisa en manos de especialistas, en <em>Villa Fontana.</em></h1>
+          <p class="hero-lede">Las mejores sonrisas comienzan con confianza, cuidado y un equipo que piensa en vos.</p>
+          <div class="actions">
+            <a class="button button-turquoise" href="#agenda">Agenda tu cita</a>
+            <a class="button button-outline" href="https://wa.me/50558269885" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+          </div>
+          <ul class="chips" aria-label="Datos de la clínica">
+            <li>Más de 7 años (según su anuncio público)</li><li>Brackets desde US$50/mes*</li><li>Villa Fontana, Managua</li>
+          </ul>
+          <p class="fine">*El costo total y las condiciones se confirman en la consulta inicial.</p>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/img/hero-clinica.webp" width="1000" height="1250" alt="Ilustración de un consultorio dental luminoso" fetchpriority="high">
+          <figcaption>Imagen ilustrativa de la demo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section agenda" id="agenda" aria-labelledby="agenda-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="eyebrow">Citas por WhatsApp</p>
+          <h2 id="agenda-title">Agenda tu cita online</h2>
+          <p>Elige el tratamiento y cuándo te gustaría venir. Recepción confirma la disponibilidad por WhatsApp.</p>
+        </div>
+        <div class="booking">
+          <form id="booking-form">
+            <fieldset>
+              <legend><span class="step">1</span> Elige un tratamiento</legend>
+              <label class="sr-only" for="treatment">Tratamiento</label>
+              <select name="treatment" id="treatment" required>
+                <option value="">Selecciona un tratamiento</option>
+                <option>Ortodoncia / Brackets</option><option>Implantes dentales</option><option>Cirugía oral</option>
+                <option>Endodoncia</option><option>Limpieza y diagnóstico</option><option>Ortopedia maxilar</option>
+              </select>
+            </fieldset>
+            <fieldset>
+              <legend><span class="step">2</span> Indica tu preferencia</legend>
+              <div class="fields">
+                <label>Día preferido<select name="day" id="day" required><option value="">Selecciona un día</option></select></label>
+                <label>Horario preferido<select name="slot" id="slot" required aria-describedby="slot-note"><option value="">Selecciona una franja</option><option>Mañana</option><option>Tarde</option><option value="Noche (fuera de horario, pendiente de confirmación)">Noche (fuera de horario)</option></select></label>
+              </div>
+              <p class="fine" id="slot-note">Las franjas son ejemplos de la demo. Noche queda en lista para que recepción la confirme.</p>
+            </fieldset>
+            <fieldset>
+              <legend><span class="step">3</span> Completa tus datos</legend>
+              <div class="fields">
+                <label>Nombre<input name="name" autocomplete="name" maxlength="100" placeholder="Tu nombre" required></label>
+                <label><span>Teléfono <small>(opcional)</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Tu número"></label>
+              </div>
+            </fieldset>
+            <noscript><p>Activa JavaScript para usar la agenda o <a href="https://wa.me/50558269885">escríbenos por WhatsApp</a>.</p></noscript>
+          </form>
+          <aside class="preview">
+            <h3>Vista previa del mensaje</h3>
+            <p id="message-preview">Hola Dental Home 👋 Quiero agendar una cita.</p>
+            <button class="button button-turquoise" type="submit" form="booking-form" disabled>Enviar por WhatsApp</button>
+            <p class="fine">En esta demo el botón abre WhatsApp con el mensaje listo. No se envía nada automáticamente.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="eyebrow">Atención odontológica integral</p>
+          <h2 id="services-title">Ortodoncia, implantes y más.</h2>
+          <p>Dental Home es una clínica dental especializada en servicios odontológicos integrales. Contamos con un grupo de especialistas capacitados para brindarte la mejor atención.</p>
+        </div>
+        <div class="services-grid">
+          <article class="featured card">
+            <figure><img src="assets/img/sonrisa-ortodoncia.webp" width="900" height="1125" alt="Ilustración de una sonrisa con brackets" loading="lazy"><figcaption>Imagen ilustrativa de la demo</figcaption></figure>
+            <div class="service-copy">
+              <h3>Ortodoncia</h3>
+              <p class="offer">Brackets desde US$50 por mes*</p>
+              <p>«Ponte nuestros brackets y paga tu tratamiento en cuotas de US$50 por mes.»</p>
+              <p>Consulta por una valoración y pregunta por Orthokit para el cuidado de tu tratamiento.</p>
+              <p class="fine">*El costo total y las condiciones se confirman en la consulta inicial. Promoción publicada en Facebook.</p>
+              <a class="button" href="https://wa.me/50558269885?text=Hola%20Dental%20Home%2C%20quisiera%20consultar%20por%20una%20valoraci%C3%B3n%20de%20ortodoncia." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            </div>
+          </article>
+          <article class="card service-copy"><h3>Implantes dentales</h3><p>Consulta sobre implantes para reemplazar dientes perdidos.</p><a class="text-link" href="https://wa.me/50558269885?text=Hola%20Dental%20Home%2C%20quisiera%20consultar%20por%20implantes%20dentales." target="_blank" rel="noopener">Consultar por WhatsApp</a></article>
+          <article class="card service-copy"><h3>Cirugía oral</h3><p>Consulta sobre cirugía oral, incluida la extracción de cordales o terceros molares.</p><a class="text-link" href="https://wa.me/50558269885?text=Hola%20Dental%20Home%2C%20quisiera%20consultar%20por%20cirug%C3%ADa%20oral." target="_blank" rel="noopener">Consultar por WhatsApp</a></article>
+          <article class="card service-copy"><h3>Endodoncia</h3><p>Pregunta por una valoración para tratamiento de conductos.</p><a class="text-link" href="https://wa.me/50558269885?text=Hola%20Dental%20Home%2C%20quisiera%20consultar%20por%20endodoncia." target="_blank" rel="noopener">Consultar por WhatsApp</a></article>
+          <article class="card service-copy"><h3>Limpieza y diagnóstico</h3><p>Agenda una limpieza dental profesional y una revisión de tu salud bucal.</p><a class="text-link" href="https://wa.me/50558269885?text=Hola%20Dental%20Home%2C%20quisiera%20consultar%20por%20limpieza%20y%20diagn%C3%B3stico." target="_blank" rel="noopener">Consultar por WhatsApp</a></article>
+          <article class="card service-copy"><h3>Ortopedia maxilar</h3><p>Pregunta por una valoración de ortopedia maxilar.</p><a class="text-link" href="https://wa.me/50558269885?text=Hola%20Dental%20Home%2C%20quisiera%20consultar%20por%20ortopedia%20maxilar." target="_blank" rel="noopener">Consultar por WhatsApp</a></article>
+          <article class="card service-copy service-cta">
+            <h3>¿No sabes qué necesitas?</h3>
+            <a class="button button-light" href="https://wa.me/50558269885?text=Hola%20Dental%20Home%2C%20quisiera%20pedir%20una%20valoraci%C3%B3n." target="_blank" rel="noopener">Pide una valoración por WhatsApp</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section assistant" id="asistente" aria-labelledby="assistant-title">
+      <div class="wrap assistant-grid">
+        <div>
+          <p class="eyebrow">Asistente interactivo</p>
+          <h2 id="assistant-title">Atención inteligente <em>24/7</em></h2>
+          <p class="section-lede">Mientras la clínica descansa, tu sitio sigue atendiendo: responde dudas frecuentes y deja las citas listas para confirmar.</p>
+          <p class="fine">Respuestas de ejemplo de la demo. En la versión real se configuran con la información oficial de la clínica.</p>
+        </div>
+        <div class="chat">
+          <header class="chat-header"><img src="assets/img/icon-192.png" width="192" height="192" loading="lazy" alt=""><div><h3>Asistente de Dental Home</h3><p><span class="status-dot"></span> En línea 24/7 (demo)</p></div></header>
+          <div id="chat-log" class="chat-log" role="log" aria-label="Conversación con el asistente" tabindex="0"><p class="bubble">¡Hola! 👋 ¿En qué puedo ayudarte?</p></div>
+          <p class="typing" id="typing" role="status" hidden>Escribiendo…</p>
+          <div id="chat-quick" class="chat-quick">
+            <button type="button" data-question="brackets">¿Cuánto cuestan los brackets?</button>
+            <button type="button" data-question="location">¿Dónde están ubicados?</button>
+            <button type="button" data-question="night">Quiero agendar una cita de noche</button>
+          </div>
+          <form id="chat-form" class="chat-form" hidden>
+            <label for="chat-input" id="chat-label">Tu respuesta</label>
+            <div><input id="chat-input" required maxlength="120"><button type="submit" class="button">Responder</button></div>
+            <button class="text-link" type="button" id="chat-cancel">Cancelar solicitud</button>
+          </form>
+          <noscript><p>Activa JavaScript para probar el asistente.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clinica" aria-labelledby="clinic-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="eyebrow">En Villa Fontana</p>
+          <h2 id="clinic-title">Conoce la clínica</h2>
+          <a class="text-link" href="https://www.instagram.com/dentalhomenicaragua/" target="_blank" rel="noopener">Ver más en Instagram</a>
+        </div>
+        <div class="clinic-grid">
+          <figure class="video-feature">
+            <video src="assets/video/recorrido-clinica.mp4" width="540" height="960" poster="assets/img/poster-recorrido.webp" controls playsinline preload="none" aria-label="Recorrido por la clínica">Tu navegador no puede reproducir este video. <a href="https://www.instagram.com/dentalhomenicaragua/">Visita el Instagram de la clínica</a>.</video>
+            <figcaption><strong>Recorrido por Dental Home</strong><span>Video real de la clínica (Instagram)</span></figcaption>
+          </figure>
+          <div class="gallery" aria-label="Fotos de Dental Home Nicaragua">
+            <figure><img src="assets/img/fachada.webp" width="720" height="1280" alt="Fachada" loading="lazy"><figcaption><strong>Fachada</strong><span>Foto real de la clínica (Instagram)</span></figcaption></figure>
+            <figure><img src="assets/img/sala-espera.webp" width="720" height="1280" alt="Sala de espera" loading="lazy"><figcaption><strong>Sala de espera</strong><span>Foto real de la clínica (Instagram)</span></figcaption></figure>
+            <figure><img src="assets/img/sillon.webp" width="720" height="1280" alt="Sillón dental" loading="lazy"><figcaption><strong>Sillón dental</strong><span>Foto real de la clínica (Instagram)</span></figcaption></figure>
+            <figure><img src="assets/img/consultorio.webp" width="720" height="1280" alt="Consultorio" loading="lazy"><figcaption><strong>Consultorio</strong><span>Foto real de la clínica (Instagram)</span></figcaption></figure>
+            <figure><img src="assets/img/brackets.webp" width="720" height="1280" alt="Brackets" loading="lazy"><figcaption><strong>Brackets</strong><span>Foto real de la clínica (Instagram)</span></figcaption></figure>
+            <figure><img src="assets/img/instrumental.webp" width="720" height="1280" alt="Instrumental" loading="lazy"><figcaption><strong>Instrumental</strong><span>Foto real de la clínica (Instagram)</span></figcaption></figure>
+            <figure><img src="assets/img/odontologo.webp" width="720" height="1280" alt="Equipo en consulta" loading="lazy"><figcaption><strong>Equipo en consulta</strong><span>Foto real de la clínica (Instagram)</span></figcaption></figure>
+            <figure><img src="assets/img/paciente.webp" width="720" height="1280" alt="En consulta" loading="lazy"><figcaption><strong>En consulta</strong><span>Foto real de la clínica (Instagram)</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section trust" aria-labelledby="trust-title">
+      <div class="wrap trust-grid">
+        <div>
+          <p class="eyebrow">Experiencias de pacientes</p>
+          <h2 id="trust-title">Sonrisas que dan confianza</h2>
+          <dl class="trust-list">
+            <div><dt>100% lo recomienda</dt><dd>9 reseñas en Facebook</dd></div>
+            <div><dt>Más de 7 años de trayectoria</dt><dd>Según su anuncio público, la clínica también ha atendido a cientos de pacientes felices.</dd></div>
+            <div><dt>Un equipo de especialistas</dt><dd>Atención odontológica integral en Managua.</dd></div>
+          </dl>
+        </div>
+        <figure class="video-feature testimonial">
+          <video src="assets/video/testimonio-diana-navarro.mp4" width="540" height="960" poster="assets/img/poster-testimonio.webp" controls playsinline preload="none" aria-label="Testimonio en video de Diana Navarro">Tu navegador no puede reproducir este video. <a href="https://www.instagram.com/dentalhomenicaragua/">Visita el Instagram de la clínica</a>.</video>
+          <figcaption><strong>Diana Navarro</strong><span>Testimonio en video · publicado por la clínica en Instagram</span><span>Video real de la clínica (Instagram) · <time datetime="2025-09-24">24 de septiembre de 2025</time></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="contacto" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Ubicación y contacto</p>
+          <h2 id="contact-title">Nos vemos en Villa Fontana</h2>
+          <address>
+            <p>De Pizza Hut Villa Fontana, 2 cuadras al oeste y 1 al norte, Managua, Nicaragua<br><small>El marcador del mapa es aproximado; guíate por la dirección escrita.</small></p>
+            <p class="fine">Código plus 4P7P+G8C</p>
+            <p><strong>Horarios:</strong> confírmalos por WhatsApp</p>
+            <p><a href="tel:+50558269885">+505 5826 9885</a><br><a href="mailto:dentalhomenic@gmail.com">dentalhomenic@gmail.com</a></p>
+          </address>
+          <div class="actions">
+            <a class="button button-light" href="https://wa.me/50558269885" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="button button-light" href="tel:+50558269885">Llamar</a>
+            <a class="button button-light" href="mailto:dentalhomenic@gmail.com">Correo</a>
+            <a class="button button-light" href="https://www.instagram.com/dentalhomenicaragua/" target="_blank" rel="noopener">Instagram</a>
+            <a class="button button-light" href="https://www.facebook.com/DentalHomeNicaragua" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </div>
+        <div class="map">
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-86.2673%2C12.1118%2C-86.2613%2C12.1158&amp;layer=mapnik&amp;marker=12.1138%2C-86.2643" title="Mapa de la ubicación aproximada de Dental Home Nicaragua en Villa Fontana, Managua" width="600" height="450" loading="lazy" allowfullscreen></iframe>
+          <div class="card map-fallback">
+            <p>De Pizza Hut Villa Fontana, 2 cuadras al oeste y 1 al norte, Managua, Nicaragua<br><small>El marcador del mapa es aproximado; guíate por la dirección escrita.</small></p>
+            <a id="maps-link" class="button" href="https://www.google.com/maps/search/?api=1&amp;query=4P7P%2BG8C%20Managua%20Nicaragua" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><a href="#inicio" aria-label="Volver al inicio"><img src="assets/img/logo-blanco.png" width="537" height="267" alt="Dental Home Nicaragua" loading="lazy"></a>
+        <div class="footer-social"><a href="https://www.instagram.com/dentalhomenicaragua/" target="_blank" rel="noopener">@dentalhomenicaragua</a><a href="https://www.facebook.com/DentalHomeNicaragua" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+      <div><p><strong>DEMO PRIVADA</strong> · Muestra para Dental Home Nicaragua. No es el sitio oficial. La versión real se hace a la medida, con su marca, equipo y servicios.</p>
+        <p class="fine">Imágenes ilustrativas con IA marcadas como tales. Fotos y videos reales tomados de las redes públicas de la clínica solo para esta muestra privada.</p></div>
+    </div>
+  </footer>
+  <a class="floating-wa" href="https://wa.me/50558269885" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 26a11.5 11.5 0 1 0-5-5L4.5 27.5Z"/><path d="M12 10c-3 0-3 5 1 9s9 4 9 1l-3-2-1.5 1c-2.2-1-3.5-2.3-4.5-4.5l1-1.5Z"/></svg>
+  </a>
+</body>
+</html>
