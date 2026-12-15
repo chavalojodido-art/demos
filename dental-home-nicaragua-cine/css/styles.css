@@ -63,23 +63,23 @@ p{margin:0 0 1rem}
 .hero-bg{position:absolute;inset:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,23,54,.72) 0%,rgba(4,23,54,.25) 45%,rgba(4,23,54,0) 65%);pointer-events:none}
-.hero-inner{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;padding:120px var(--pad) 140px}
+.hero-inner{position:relative;z-index:4;width:100%;max-width:1320px;margin:0 auto;padding:120px var(--pad) 140px}
 .hero-title{font-family:var(--serif);font-size:clamp(3.4rem,8.4vw,8.6rem);line-height:.92;letter-spacing:-.03em;margin-bottom:1.6rem}
 .hero-title .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero-title .ln>span{display:block}
 .hero-title em{color:var(--sky)}
 .hero-lede{font-size:clamp(1.02rem,1.4vw,1.2rem);max-width:28em;color:rgba(255,255,255,.82);margin-bottom:2rem}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero-foot{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;padding:22px var(--pad);font-size:.8rem;letter-spacing:.06em;color:rgba(255,255,255,.75);border-top:1px solid rgba(255,255,255,.14)}
+.hero-foot{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;padding:22px var(--pad);font-size:.8rem;letter-spacing:.06em;color:rgba(255,255,255,.75);border-top:1px solid rgba(255,255,255,.14)}
 .hero-foot p{margin:0}.hero-foot strong{color:var(--sky)}
 .scroll-cue{display:flex;align-items:center;gap:10px}
 .scroll-cue span{width:1px;height:26px;background:rgba(255,255,255,.5);position:relative;overflow:hidden}
 .scroll-cue span::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:cue 1.8s var(--ease) infinite}
 @keyframes cue{to{top:110%}}
 .fl{position:absolute;z-index:3;height:auto;filter:drop-shadow(0 24px 30px rgba(0,8,30,.45));pointer-events:none;will-change:transform}
-.fl-a{width:clamp(70px,7vw,110px);left:43%;top:15%;rotate:-18deg}
+.fl-a{width:clamp(64px,6vw,96px);left:47.5%;top:13%;rotate:-18deg}
 .fl-b{width:clamp(60px,5.6vw,88px);right:5%;top:16%;rotate:16deg}
-.fl-c{width:clamp(64px,6vw,96px);left:50%;bottom:15%;rotate:12deg}
+.fl-c{width:clamp(64px,6vw,96px);left:50%;bottom:22%;rotate:12deg}
 
 /* Manifiesto */
 .manifesto{position:relative;background:var(--paper);padding:clamp(110px,16vw,220px) 0;overflow:hidden}
@@ -283,4 +283,14 @@ p{margin:0 0 1rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Fix titular: el texto del hero siempre por encima de los objetos flotantes */
+.hero-cta{position:relative;z-index:4}
+.pill-ghost{background:rgba(6,32,79,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media (min-width:860px) and (max-width:1199px){
+  .fl-a{left:49%}
+}
+@media (max-width:859px){
+  .fl-c{bottom:13%}
 }
