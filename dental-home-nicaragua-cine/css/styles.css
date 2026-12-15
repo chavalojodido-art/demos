@@ -270,7 +270,7 @@ p{margin:0 0 1rem}
   .b-feature,.b-cta{grid-column:auto;grid-row:auto}
   .b-feature{min-height:520px}
   .b img{height:110px}
-  .b-feature img{height:200px}
+  .b-feature img{height:180px;top:70px}
   .b-cta img{height:130px;top:16px}
   .agenda-grid,.asis-grid,.test-grid,.contact-grid{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}
