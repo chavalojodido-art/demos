@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'dental-home-cine-v1';
-const SHELL = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'manifest.json', 'assets/img/hero-clay.webp', 'assets/img/logo-blanco.png', 'assets/img/obj-diente.webp', 'assets/img/obj-cepillo.webp', 'assets/img/obj-bracket.webp', 'assets/img/obj-implante.webp', 'assets/img/icon-192.png'];
+const CACHE = 'dental-home-cine-v2';
+const SHELL = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'manifest.json', 'assets/img/hero-desktop.webp', 'assets/img/hero-mobile.webp', 'assets/img/logo-blanco.png', 'assets/img/c-diente.webp', 'assets/img/c-cepillo.webp', 'assets/img/c-espejo.webp', 'assets/img/c-implante.webp', 'assets/img/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dental-home-cine-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

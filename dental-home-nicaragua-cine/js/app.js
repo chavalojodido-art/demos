@@ -1,97 +1,117 @@
-'use strict';
+/* Dental Home · Demo privada cinemática (GSAP + ScrollTrigger + Lenis) */
 (() => {
-const WA = 'https://wa.me/50558269885';
-const waLink = m => WA + '?text=' + encodeURIComponent(m);
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const body = document.body;
+'use strict';
+const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WA = '50558269885';
+const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const hasG = !!(window.gsap && window.ScrollTrigger);
+document.documentElement.classList.add(hasG && !reduced ? 'fx' : 'nofx');
 
-/* ---------- Loader ---------- */
-const bar = document.getElementById('loader-bar');
-let pct = 0;
-const tick = setInterval(() => { pct = Math.min(pct + 7 + Math.random() * 12, 92); if (bar) bar.style.width = pct + '%'; }, 120);
-let done = false;
-function finish() {
-  if (done) return; done = true; clearInterval(tick);
-  if (bar) bar.style.width = '100%';
-  setTimeout(() => { body.classList.add('loaded'); body.classList.remove('is-loading'); }, reduced ? 0 : 280);
-}
-const t0 = performance.now();
-window.addEventListener('load', () => setTimeout(finish, reduced ? 0 : Math.max(0, 1300 - (performance.now() - t0))));
-setTimeout(finish, 2600);
-
-/* ---------- Banner ---------- */
-document.getElementById('dismiss-demo').addEventListener('click', () => { document.getElementById('demo-banner').hidden = true; });
-
-/* ---------- WhatsApp links por servicio ---------- */
-document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
-
-/* ---------- Reveal ---------- */
-const revealEls = document.querySelectorAll('.step, .serv, .stat, .gal-track figure, .agenda-grid > *, .asis-grid > *, .test-grid > *, .contact-grid > *');
-if ('IntersectionObserver' in window && !reduced) {
-  revealEls.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = ((i % 4) * 90) + 'ms'; });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-  revealEls.forEach(el => io.observe(el));
-}
+/* ---------- Banner + enlaces WhatsApp por servicio ---------- */
+$('#dismiss-demo').addEventListener('click', () => $('#demo-banner').classList.add('hide'));
+$$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
 
 /* ---------- Contadores ---------- */
-const fmt = new Intl.NumberFormat('es-NI');
-function runCount(el) {
-  const end = Number(el.dataset.count), miles = el.dataset.format === 'miles';
-  if (reduced) { el.textContent = miles ? fmt.format(end) : end; return; }
-  const t0 = performance.now(), dur = 1600;
-  const step = t => { const p = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = miles ? fmt.format(v) : v; if (p < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
-const counters = document.querySelectorAll('[data-count]');
-if ('IntersectionObserver' in window) {
-  const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { runCount(e.target); co.unobserve(e.target); } }), { threshold: .6 });
-  counters.forEach(c => co.observe(c));
-} else counters.forEach(runCount);
+const fmt = new Intl.NumberFormat('en-US');
+const setNum = (el, v) => { el.textContent = el.hasAttribute('data-sep') ? fmt.format(v) : v; };
 
-/* ---------- Parallax de objetos + scroll-scrubbing ---------- */
-const floats = [...document.querySelectorAll('.float')];
-const scrub = document.getElementById('recorrido');
-const video = document.getElementById('scrub-video');
-const sbar = document.getElementById('scrub-bar');
-const caps = [...document.querySelectorAll('.scrub-captions li')];
-let ticking = false, target = 0, current = 0, vReady = false;
-
-if (reduced) {
-  scrub.classList.add('static'); video.controls = true; video.preload = 'metadata';
-  caps.forEach(c => c.classList.add('on'));
-} else {
-  const prime = () => { if (vReady) return; vReady = true; const p = video.play(); if (p) p.then(() => video.pause()).catch(() => {}); };
-  video.addEventListener('loadedmetadata', () => { vReady = false; prime(); });
-  window.addEventListener('touchstart', prime, { once: true, passive: true });
+/* ---------- Loader + intro ---------- */
+const loader = $('#loader');
+setTimeout(() => loader && loader.isConnected && loader.remove(), 6000);
+function intro() {
+  if (!hasG || reduced) { loader.remove(); return; }
+  const n = $('#loader-num'), o = { v: 0 };
+  const tl = gsap.timeline();
+  tl.to(o, { v: 100, duration: 1.4, ease: 'power2.inOut', onUpdate: () => { n.textContent = Math.round(o.v); } })
+    .to('.loader-logo, .loader-count, .loader-sub', { y: -30, opacity: 0, duration: .45, stagger: .05, ease: 'power2.in' })
+    .to(loader, { yPercent: -100, duration: .9, ease: 'expo.inOut' }, '-=.1')
+    .from('.hero-bg img', { scale: 1.18, duration: 1.8, ease: 'expo.out' }, '-=.7')
+    .from('.hero-title .ln > span', { yPercent: 110, duration: 1.1, stagger: .09, ease: 'expo.out' }, '-=1.5')
+    .from('.hero .kicker, .hero-lede, .hero-cta > *, .hero-foot > *, .nav > *', { y: 24, opacity: 0, duration: .8, stagger: .05, ease: 'power3.out' }, '-=.9')
+    .from('.fl', { y: 80, opacity: 0, scale: .7, duration: 1.2, stagger: .1, ease: 'back.out(1.6)' }, '-=1')
+    .add(() => loader.remove());
 }
 
-function onScroll() {
-  const y = window.scrollY;
-  if (!reduced) floats.forEach(f => { f.style.transform = `translate3d(0, ${-y * Number(f.dataset.depth)}px, 0)`; });
-  if (!reduced && scrub) {
-    const r = scrub.getBoundingClientRect(), total = r.height - window.innerHeight;
-    target = Math.min(Math.max(-r.top / total, 0), 1);
+/* ---------- Movimiento ligado al scroll ---------- */
+function motion() {
+  if (!hasG || reduced) { $$('[data-count]').forEach(el => setNum(el, +el.dataset.count)); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    window.__lenis = lenis;
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = a.getAttribute('href').length > 1 && $(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -10 }); } }));
   }
-  ticking = false;
-}
-window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-onScroll();
+  ScrollTrigger.create({ start: () => innerHeight * .8, end: 'max', toggleClass: { targets: '#nav', className: 'solid' } });
 
-function loop() {
-  if (!reduced && video.duration) {
-    current += (target - current) * 0.18;
-    const t = current * (video.duration - 0.05);
-    if (Math.abs(video.currentTime - t) > 0.03 && !video.seeking) video.currentTime = t;
-    sbar.style.width = (current * 100).toFixed(1) + '%';
-    caps.forEach(c => c.classList.toggle('on', current >= Number(c.dataset.at)));
-  }
-  requestAnimationFrame(loop);
-}
-if (!reduced) requestAnimationFrame(loop);
+  // Hero: parallax por capas
+  const hs = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
+  gsap.to('.hero-bg img', { yPercent: 10, ease: 'none', scrollTrigger: hs });
+  gsap.to('.hero-inner', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { ...hs, end: '70% top' } });
+  gsap.to('.fl-a', { y: -260, rotate: -28, ease: 'none', scrollTrigger: hs });
+  gsap.to('.fl-b', { y: -380, rotate: 22, ease: 'none', scrollTrigger: hs });
+  gsap.to('.fl-c', { y: -180, rotate: 14, ease: 'none', scrollTrigger: hs });
 
-/* ---------- Agenda ---------- */
-const form = document.getElementById('booking-form');
-const day = document.getElementById('day');
+  // Manifiesto: palabra por palabra
+  const mt = $('#man-text');
+  mt.innerHTML = mt.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+  gsap.fromTo('#man-text .w', { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top 70%', end: 'bottom 75%', scrub: true } });
+  gsap.fromTo('.man-obj', { y: 120, rotate: -18 }, { y: -120, rotate: 12, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // Video scrub fijado + marco que se expande
+  const v = $('#scrub-video'), caps = $$('#caps li'), bar = $('#scrub-bar');
+  let dur = 0; const md = () => { dur = v.duration || 0; };
+  v.addEventListener('loadedmetadata', md); if (v.readyState >= 1) md();
+  caps[0].classList.add('on');
+  ScrollTrigger.create({
+    trigger: '.scrub', start: 'top top', end: '+=260%', pin: '.scrub-stage', scrub: true,
+    onUpdate: s => {
+      const p = s.progress;
+      if (dur) { const t = Math.min(dur - .05, p * dur); if (Math.abs(v.currentTime - t) > .03) v.currentTime = t; }
+      bar.style.transform = `scaleX(${p})`;
+      const i = p < .34 ? 0 : p < .67 ? 1 : 2; caps.forEach((c, k) => c.classList.toggle('on', k === i));
+    }
+  });
+  gsap.fromTo('#scrub-frame', { clipPath: 'inset(8% 8% 8% 8% round 36px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none', scrollTrigger: { trigger: '.scrub', start: 'top top', end: '+=60%', scrub: true } });
+
+  // Contadores
+  $$('[data-count]').forEach(el => {
+    const o = { v: 0 }, end = +el.dataset.count; setNum(el, 0);
+    gsap.to(o, { v: end, duration: 2, ease: 'power3.out', onUpdate: () => setNum(el, Math.round(o.v)), scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+  });
+  gsap.from('.stat', { y: 50, opacity: 0, stagger: .1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.stats', start: 'top 85%', once: true } });
+
+  // Proceso: horizontal fijado en escritorio; revelado en móvil
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 860px)', () => {
+    const tr = $('#proc-track');
+    const dist = () => Math.max(0, tr.scrollWidth - innerWidth);
+    gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.process', start: 'top top', end: () => '+=' + dist(), pin: '.proc-pin', scrub: 1, invalidateOnRefresh: true } });
+    gsap.fromTo('.pcard img', { rotate: -10 }, { rotate: 10, ease: 'none', scrollTrigger: { trigger: '.process', start: 'top top', end: () => '+=' + dist(), scrub: true } });
+  });
+  mm.add('(max-width: 859px)', () => {
+    $$('.pcard').forEach(c => gsap.from(c, { y: 70, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 90%', once: true } }));
+  });
+
+  // Títulos y bloques
+  $$('section h2').forEach(h => gsap.from(h, { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } }));
+  ScrollTrigger.batch('.b, .agenda-grid > *, .asis-grid > *, .test-grid > *, .contact-grid > *', {
+    start: 'top 90%', once: true,
+    onEnter: els => gsap.from(els, { y: 60, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out' })
+  });
+  $$('.b img').forEach(im => gsap.fromTo(im, { y: 24 }, { y: -24, ease: 'none', scrollTrigger: { trigger: im.closest('.b'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+  // Galería: deriva horizontal + revelado con máscara
+  mm.add('(min-width: 860px)', () => { gsap.fromTo('.gal', { x: 0 }, { x: () => -Math.min(260, innerWidth * .2), ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }); });
+  ScrollTrigger.batch('.gal figure', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { clipPath: 'inset(100% 0% 0% 0% round 28px)', duration: 1.3, stagger: .08, ease: 'expo.out' }) });
+  gsap.from('.foot-big', { yPercent: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'top 45%', scrub: true } });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
+
+/* ---------- Agenda por WhatsApp ---------- */
+const form = $('#booking-form'), day = $('#day');
 const preview = document.getElementById('message-preview');
 const dl = new Intl.DateTimeFormat('es-NI', { timeZone: 'America/Managua', weekday: 'long', day: 'numeric', month: 'long' });
 const base = new Date();
@@ -149,6 +169,8 @@ cform.addEventListener('submit', e => {
 });
 cin.addEventListener('input', () => cin.setCustomValidity(''));
 
+intro(); motion();
+
 /* ---------- PWA ---------- */
-if ('serviceWorker' in navigator && window.isSecureContext) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+if ('serviceWorker' in navigator && window.isSecureContext) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 })();
