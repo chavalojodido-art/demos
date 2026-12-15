@@ -53,6 +53,8 @@ function motion() {
   gsap.to('.fl-a', { y: -260, rotate: -28, ease: 'none', scrollTrigger: hs });
   gsap.to('.fl-b', { y: -380, rotate: 22, ease: 'none', scrollTrigger: hs });
   gsap.to('.fl-c', { y: -180, rotate: 14, ease: 'none', scrollTrigger: hs });
+  // Los objetos se desvanecen antes de llegar a la barra de navegación
+  gsap.to('.fl', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '8% top', end: '20% top', scrub: true } });
 
   // Manifiesto: palabra por palabra
   const mt = $('#man-text');
